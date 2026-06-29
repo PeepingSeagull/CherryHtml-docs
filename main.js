@@ -1,6 +1,6 @@
 import { marked } from 'marked';
 import hljs from 'highlight.js';
-import developerDocs from './DEVELOPER.md?raw';
+import developerDocs from './README.md?raw';
 
 // Configure marked to use highlight.js for code blocks
 marked.setOptions({
@@ -28,12 +28,12 @@ let currentPage = null;
 
 Array.from(tempDiv.children).forEach((el) => {
   const tagName = el.tagName.toLowerCase();
-  
+
   if (tagName === 'h2' || tagName === 'h3') {
     // Generate a unique ID
     let baseId = el.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     if (!baseId) baseId = `heading-${pages.length}`;
-    
+
     if (idCounts[baseId] !== undefined) {
       idCounts[baseId]++;
       el.id = `${baseId}-${idCounts[baseId]}`;
@@ -41,7 +41,7 @@ Array.from(tempDiv.children).forEach((el) => {
       idCounts[baseId] = 0;
       el.id = baseId;
     }
-    
+
     // Start a new page
     currentPage = {
       id: el.id,
@@ -92,16 +92,16 @@ const tocLinks = Array.from(tocNav.querySelectorAll('a'));
 // Function to render a specific page
 function renderPage() {
   const hash = window.location.hash.substring(1) || pages[0].id;
-  
+
   // Find the index of the page
   currentPageIndex = pages.findIndex(p => p.id === hash);
   if (currentPageIndex === -1) currentPageIndex = 0; // fallback to first page
-  
+
   const page = pages[currentPageIndex];
-  
+
   // Render content
   contentDiv.innerHTML = page.elements.join('\n');
-  
+
   // Update TOC active state
   tocLinks.forEach(link => {
     if (link.dataset.id === page.id) {
@@ -110,10 +110,10 @@ function renderPage() {
       link.classList.remove('active');
     }
   });
-  
+
   // Update Pagination Buttons
   paginationContainer.style.display = 'flex';
-  
+
   // Previous Button
   if (currentPageIndex > 0) {
     const prevPage = pages[currentPageIndex - 1];
@@ -123,7 +123,7 @@ function renderPage() {
   } else {
     btnPrev.style.visibility = 'hidden';
   }
-  
+
   // Next Button
   if (currentPageIndex < pages.length - 1) {
     const nextPage = pages[currentPageIndex + 1];
@@ -133,7 +133,7 @@ function renderPage() {
   } else {
     btnNext.style.visibility = 'hidden';
   }
-  
+
   // Scroll to top
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
